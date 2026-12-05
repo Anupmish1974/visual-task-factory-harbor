@@ -12,7 +12,7 @@ Visual Task Factory turns a pinned pallets/click commit into verified Harbor v0.
 Python 3.11+, ast, git, Matplotlib, Pillow, pytest, tomllib, Harbor 0.25.x (task format, TaskConfig, harbor lint, oracle agent), Docker, Bash, GitHub Actions
 ```
 
-**GitHub Public Repository Link:** `https://github.com/<your-username>/visual-task-factory-harbor`  (push this folder, make it Public)
+**GitHub Public Repository Link:** `https://github.com/<Anupmish1974>/visual-task-factory-harbor`  (push this folder, make it Public)
 
 **Demo Video Link:** upload `docs/demo.mp4` (or your own screen recording following `docs/DEMO_SCRIPT.md`) to YouTube as *Unlisted* or Google Drive with "anyone with the link", paste that URL
 
