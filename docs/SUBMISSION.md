@@ -12,11 +12,11 @@ Visual Task Factory turns a pinned pallets/click commit into verified Harbor v0.
 Python 3.11+, ast, git, Matplotlib, Pillow, pytest, tomllib, Harbor 0.25.x (task format, TaskConfig, harbor lint, oracle agent), Docker, Bash, GitHub Actions
 ```
 
-**GitHub Public Repository Link:** `https://github.com/<Anupmish1974>/visual-task-factory-harbor`  (push this folder, make it Public)
+**GitHub Public Repository Link:** `https://github.com/Anupmish1974/visual-task-factory-harbor` 
 
 **Demo Video Link:** upload `docs/demo.mp4` (or your own screen recording following `docs/DEMO_SCRIPT.md`) to YouTube as *Unlisted* or Google Drive with "anyone with the link", paste that URL
 
-**Solution deck (PDF, <5 MB):** `docs/Visual_Task_Factory_Deck.pdf`  (if the portal template is mandatory, paste these slides' content into it and export as PDF)
+**Solution deck (PDF, <5 MB):** `docs/Visual_Task_Factory_Deck.pdf` 
 
 **Which Challenge to pick in the dropdown:** this project is **Track 2 – Visual Problem & Model Evaluation** (visual tasks + model findings). If the dropdown only offers Track 1 (Coding Task Factory), tell me before submitting — that track needs feature-development tasks with patches and fail_to_pass/pass_to_pass tests, which this project does not contain.
 
