@@ -1,0 +1,220 @@
+{
+  "repo": "pallets/click",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "describe": "8.5.1",
+  "modules": [
+    {
+      "name": "__init__.py",
+      "loc": 144,
+      "functions": 0,
+      "classes": 0,
+      "imports": [
+        "core.py",
+        "decorators.py",
+        "exceptions.py",
+        "formatting.py",
+        "globals.py",
+        "parser.py",
+        "termui.py",
+        "types.py",
+        "utils.py"
+      ],
+      "symbols": 0
+    },
+    {
+      "name": "_compat.py",
+      "loc": 590,
+      "functions": 13,
+      "classes": 0,
+      "imports": [
+        "_winconsole.py"
+      ],
+      "symbols": 13
+    },
+    {
+      "name": "_termui_impl.py",
+      "loc": 970,
+      "functions": 2,
+      "classes": 2,
+      "imports": [
+        "_compat.py",
+        "exceptions.py",
+        "utils.py"
+      ],
+      "symbols": 4
+    },
+    {
+      "name": "_textwrap.py",
+      "loc": 188,
+      "functions": 0,
+      "classes": 1,
+      "imports": [
+        "_compat.py"
+      ],
+      "symbols": 1
+    },
+    {
+      "name": "_utils.py",
+      "loc": 45,
+      "functions": 0,
+      "classes": 1,
+      "imports": [],
+      "symbols": 1
+    },
+    {
+      "name": "_winconsole.py",
+      "loc": 292,
+      "functions": 0,
+      "classes": 1,
+      "imports": [
+        "_compat.py"
+      ],
+      "symbols": 1
+    },
+    {
+      "name": "core.py",
+      "loc": 3825,
+      "functions": 3,
+      "classes": 8,
+      "imports": [
+        "_utils.py",
+        "decorators.py",
+        "exceptions.py",
+        "formatting.py",
+        "globals.py",
+        "parser.py",
+        "shell_completion.py",
+        "termui.py",
+        "types.py",
+        "utils.py"
+      ],
+      "symbols": 11
+    },
+    {
+      "name": "decorators.py",
+      "loc": 625,
+      "functions": 21,
+      "classes": 0,
+      "imports": [
+        "core.py",
+        "globals.py",
+        "utils.py"
+      ],
+      "symbols": 21
+    },
+    {
+      "name": "exceptions.py",
+      "loc": 378,
+      "functions": 0,
+      "classes": 12,
+      "imports": [
+        "_compat.py",
+        "core.py",
+        "globals.py",
+        "utils.py"
+      ],
+      "symbols": 12
+    },
+    {
+      "name": "formatting.py",
+      "loc": 320,
+      "functions": 4,
+      "classes": 1,
+      "imports": [
+        "_compat.py",
+        "_textwrap.py",
+        "parser.py"
+      ],
+      "symbols": 5
+    },
+    {
+      "name": "globals.py",
+      "loc": 67,
+      "functions": 6,
+      "classes": 0,
+      "imports": [
+        "core.py"
+      ],
+      "symbols": 6
+    },
+    {
+      "name": "parser.py",
+      "loc": 533,
+      "functions": 0,
+      "classes": 0,
+      "imports": [
+        "_utils.py",
+        "core.py",
+        "exceptions.py",
+        "shell_completion.py"
+      ],
+      "symbols": 0
+    },
+    {
+      "name": "shell_completion.py",
+      "loc": 796,
+      "functions": 8,
+      "classes": 6,
+      "imports": [
+        "core.py",
+        "utils.py"
+      ],
+      "symbols": 14
+    },
+    {
+      "name": "termui.py",
+      "loc": 1024,
+      "functions": 22,
+      "classes": 0,
+      "imports": [
+        "_compat.py",
+        "_termui_impl.py",
+        "exceptions.py",
+        "globals.py",
+        "types.py",
+        "utils.py"
+      ],
+      "symbols": 22
+    },
+    {
+      "name": "testing.py",
+      "loc": 796,
+      "functions": 1,
+      "classes": 5,
+      "imports": [
+        "_compat.py",
+        "core.py",
+        "formatting.py",
+        "termui.py",
+        "utils.py"
+      ],
+      "symbols": 6
+    },
+    {
+      "name": "types.py",
+      "loc": 1437,
+      "functions": 4,
+      "classes": 22,
+      "imports": [
+        "_compat.py",
+        "core.py",
+        "exceptions.py",
+        "shell_completion.py",
+        "utils.py"
+      ],
+      "symbols": 26
+    },
+    {
+      "name": "utils.py",
+      "loc": 676,
+      "functions": 5,
+      "classes": 0,
+      "imports": [
+        "_compat.py",
+        "exceptions.py",
+        "globals.py"
+      ],
+      "symbols": 5
+    }
+  ]
+}

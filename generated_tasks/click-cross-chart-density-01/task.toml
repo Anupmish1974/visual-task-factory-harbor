@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
+
+[task]
+name = "visual-task-factory/click-cross-chart-density-01"
+description = "Cross-Chart Reasoning (two images) - visual reasoning over a chart rendered from pallets/click @ cf19179"
+authors = [{ name = "Anoop Mishra", email = "mishraanoop204@gmail.com" }]
+keywords = ["visual-qa", "multimodal", "benchmark", "harbor", "click", "cross-chart", "multi-image", "ratio", "ranking"]
+
+[metadata]
+difficulty = "hard"
+difficulty_explanation = "Combines two images: read stack totals, read LOC, divide per module, rank - the longest reasoning chain in the suite."
+solution_explanation = "For each module add the two stacked segments, divide by LOC x 100, take min/max."
+verification_explanation = "Deterministic pytest verifier compares each JSON field with a ground truth computed by AST analysis of the pinned commit (ints exact, floats +-0.01, lists exact after sorting). Binary reward."
+category = "visual-reasoning"
+family = "cross-chart"
+num_images = 2
+source_repo = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+baseline_describe = "8.5.1"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 1024
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 2048

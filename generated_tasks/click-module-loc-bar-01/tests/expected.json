@@ -1,0 +1,29 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "largest_module": {
+      "kind": "str",
+      "value": "core.py"
+    },
+    "largest_lines": {
+      "kind": "int",
+      "value": 3825
+    },
+    "second_largest_module": {
+      "kind": "str",
+      "value": "types.py"
+    },
+    "second_largest_lines": {
+      "kind": "int",
+      "value": 1437
+    },
+    "line_difference": {
+      "kind": "int",
+      "value": 2388
+    },
+    "total_lines": {
+      "kind": "int",
+      "value": 7256
+    }
+  }
+}

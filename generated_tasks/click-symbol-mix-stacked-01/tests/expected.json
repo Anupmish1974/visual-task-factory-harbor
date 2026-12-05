@@ -1,0 +1,25 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "most_classes_module": {
+      "kind": "str",
+      "value": "types.py"
+    },
+    "most_classes_count": {
+      "kind": "int",
+      "value": 22
+    },
+    "total_classes": {
+      "kind": "int",
+      "value": 48
+    },
+    "total_functions": {
+      "kind": "int",
+      "value": 77
+    },
+    "class_share_percent_of_most_classes_module": {
+      "kind": "float",
+      "value": 84.62
+    }
+  }
+}

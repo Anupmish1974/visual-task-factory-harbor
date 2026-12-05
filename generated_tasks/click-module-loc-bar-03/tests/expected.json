@@ -1,0 +1,25 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "smallest_module": {
+      "kind": "str",
+      "value": "_utils.py"
+    },
+    "smallest_lines": {
+      "kind": "int",
+      "value": 45
+    },
+    "largest_shown_module": {
+      "kind": "str",
+      "value": "exceptions.py"
+    },
+    "largest_shown_lines": {
+      "kind": "int",
+      "value": 378
+    },
+    "ratio_largest_to_smallest": {
+      "kind": "float",
+      "value": 8.4
+    }
+  }
+}

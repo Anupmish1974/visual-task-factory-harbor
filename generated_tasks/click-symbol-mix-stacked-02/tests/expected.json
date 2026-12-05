@@ -1,0 +1,21 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "modules_with_more_classes_than_functions": {
+      "kind": "sorted_list",
+      "value": [
+        "core.py",
+        "exceptions.py",
+        "testing.py"
+      ]
+    },
+    "count": {
+      "kind": "int",
+      "value": 3
+    },
+    "total_symbols_shown": {
+      "kind": "int",
+      "value": 114
+    }
+  }
+}

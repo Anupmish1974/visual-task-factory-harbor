@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
+
+[task]
+name = "visual-task-factory/click-module-loc-bar-03"
+description = "Smallest Modules (ratio) - visual reasoning over a chart rendered from pallets/click @ cf19179"
+authors = [{ name = "Anoop Mishra", email = "mishraanoop204@gmail.com" }]
+keywords = ["visual-qa", "multimodal", "benchmark", "harbor", "click", "module-loc-bar", "bar-chart", "ratio"]
+
+[metadata]
+difficulty = "medium"
+difficulty_explanation = "Underscore-prefixed names and an ascending order flip the usual 'largest first' reading habit."
+solution_explanation = "Take first/last bar, divide, round to 2 dp."
+verification_explanation = "Deterministic pytest verifier compares each JSON field with a ground truth computed by AST analysis of the pinned commit (ints exact, floats +-0.01, lists exact after sorting). Binary reward."
+category = "visual-reasoning"
+family = "module-loc-bar"
+num_images = 1
+source_repo = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+baseline_describe = "8.5.1"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 1024
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 2048

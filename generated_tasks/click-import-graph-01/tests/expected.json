@@ -1,0 +1,29 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "most_imported_module": {
+      "kind": "str",
+      "value": "utils.py"
+    },
+    "most_imported_in_degree": {
+      "kind": "int",
+      "value": 6
+    },
+    "total_edges": {
+      "kind": "int",
+      "value": 24
+    },
+    "core_imports": {
+      "kind": "sorted_list",
+      "value": [
+        "decorators.py",
+        "exceptions.py",
+        "parser.py",
+        "shell_completion.py",
+        "termui.py",
+        "types.py",
+        "utils.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "tasks": [
+    {
+      "task": "click-module-loc-bar-01",
+      "family": "module-loc-bar",
+      "difficulty": "easy",
+      "images": [
+        "loc_chart.png"
+      ],
+      "fields": [
+        "largest_module",
+        "largest_lines",
+        "second_largest_module",
+        "second_largest_lines",
+        "line_difference",
+        "total_lines"
+      ]
+    },
+    {
+      "task": "click-module-loc-bar-02",
+      "family": "module-loc-bar",
+      "difficulty": "medium",
+      "images": [
+        "loc_chart.png"
+      ],
+      "fields": [
+        "smallest_module",
+        "modules_above_reference",
+        "count_above_reference",
+        "mean_loc"
+      ]
+    },
+    {
+      "task": "click-module-loc-bar-03",
+      "family": "module-loc-bar",
+      "difficulty": "medium",
+      "images": [
+        "loc_chart.png"
+      ],
+      "fields": [
+        "smallest_module",
+        "smallest_lines",
+        "largest_shown_module",
+        "largest_shown_lines",
+        "ratio_largest_to_smallest"
+      ]
+    },
+    {
+      "task": "click-symbol-density-quadrant-01",
+      "family": "symbol-density-quadrant",
+      "difficulty": "medium",
+      "images": [
+        "quadrant_chart.png"
+      ],
+      "fields": [
+        "top_right_modules",
+        "top_right_count",
+        "top_left_count",
+        "bottom_right_count",
+        "bottom_left_count",
+        "highest_loc_per_symbol_module",
+        "highest_loc_per_symbol_value"
+      ]
+    },
+    {
+      "task": "click-symbol-density-quadrant-02",
+      "family": "symbol-density-quadrant",
+      "difficulty": "hard",
+      "images": [
+        "quadrant_chart.png"
+      ],
+      "fields": [
+        "top_right_modules",
+        "top_right_count",
+        "bottom_left_count",
+        "top_right_symbol_total"
+      ]
+    },
+    {
+      "task": "click-import-graph-01",
+      "family": "import-graph",
+      "difficulty": "medium",
+      "images": [
+        "graph.png"
+      ],
+      "fields": [
+        "most_imported_module",
+        "most_imported_in_degree",
+        "total_edges",
+        "core_imports"
+      ]
+    },
+    {
+      "task": "click-import-graph-02",
+      "family": "import-graph",
+      "difficulty": "hard",
+      "images": [
+        "graph.png"
+      ],
+      "fields": [
+        "mutual_import_pairs",
+        "mutual_pair_count",
+        "modules_importing_utils",
+        "total_edges"
+      ]
+    },
+    {
+      "task": "click-import-graph-03",
+      "family": "import-graph",
+      "difficulty": "hard",
+      "images": [
+        "graph.png"
+      ],
+      "fields": [
+        "shortest_path_length",
+        "reachable_from_termui_count",
+        "formatting_can_reach_utils"
+      ]
+    },
+    {
+      "task": "click-symbol-mix-stacked-01",
+      "family": "symbol-mix-stacked",
+      "difficulty": "medium",
+      "images": [
+        "stacked_chart.png"
+      ],
+      "fields": [
+        "most_classes_module",
+        "most_classes_count",
+        "total_classes",
+        "total_functions",
+        "class_share_percent_of_most_classes_module"
+      ]
+    },
+    {
+      "task": "click-symbol-mix-stacked-02",
+      "family": "symbol-mix-stacked",
+      "difficulty": "hard",
+      "images": [
+        "stacked_chart.png"
+      ],
+      "fields": [
+        "modules_with_more_classes_than_functions",
+        "count",
+        "total_symbols_shown"
+      ]
+    },
+    {
+      "task": "click-cross-chart-density-01",
+      "family": "cross-chart",
+      "difficulty": "hard",
+      "images": [
+        "loc_chart.png",
+        "symbols_chart.png"
+      ],
+      "fields": [
+        "highest_density_module",
+        "highest_density_symbols_per_100_loc",
+        "lowest_density_module",
+        "lowest_density_symbols_per_100_loc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "top_right_modules": {
+      "kind": "sorted_list",
+      "value": [
+        "shell_completion.py",
+        "termui.py",
+        "types.py"
+      ]
+    },
+    "top_right_count": {
+      "kind": "int",
+      "value": 3
+    },
+    "bottom_left_count": {
+      "kind": "int",
+      "value": 6
+    },
+    "top_right_symbol_total": {
+      "kind": "int",
+      "value": 62
+    }
+  }
+}

@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - run: python generate_visual_tasks.py
+      - run: python validate_harbor_tasks.py --repo-path workspace/click
+      - run: python evaluate_models.py --dry-run --modality both
+      - run: harbor lint generated_tasks/click-*
+      - name: Oracle through Harbor (Docker)
+        run: harbor run --path generated_tasks --agent oracle --jobs-dir jobs -y

@@ -1,0 +1,27 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "smallest_module": {
+      "kind": "str",
+      "value": "_winconsole.py"
+    },
+    "modules_above_reference": {
+      "kind": "sorted_list",
+      "value": [
+        "core.py",
+        "decorators.py",
+        "parser.py",
+        "termui.py",
+        "utils.py"
+      ]
+    },
+    "count_above_reference": {
+      "kind": "int",
+      "value": 5
+    },
+    "mean_loc": {
+      "kind": "float",
+      "value": 959.12
+    }
+  }
+}

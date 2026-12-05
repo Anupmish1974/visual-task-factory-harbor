@@ -1,0 +1,17 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "shortest_path_length": {
+      "kind": "int",
+      "value": 3
+    },
+    "reachable_from_termui_count": {
+      "kind": "int",
+      "value": 10
+    },
+    "formatting_can_reach_utils": {
+      "kind": "bool",
+      "value": true
+    }
+  }
+}

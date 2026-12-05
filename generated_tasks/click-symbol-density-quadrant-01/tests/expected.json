@@ -1,0 +1,40 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "top_right_modules": {
+      "kind": "sorted_list",
+      "value": [
+        "_compat.py",
+        "core.py",
+        "decorators.py",
+        "shell_completion.py",
+        "termui.py",
+        "types.py"
+      ]
+    },
+    "top_right_count": {
+      "kind": "int",
+      "value": 6
+    },
+    "top_left_count": {
+      "kind": "int",
+      "value": 1
+    },
+    "bottom_right_count": {
+      "kind": "int",
+      "value": 4
+    },
+    "bottom_left_count": {
+      "kind": "int",
+      "value": 5
+    },
+    "highest_loc_per_symbol_module": {
+      "kind": "str",
+      "value": "core.py"
+    },
+    "highest_loc_per_symbol_value": {
+      "kind": "float",
+      "value": 347.73
+    }
+  }
+}

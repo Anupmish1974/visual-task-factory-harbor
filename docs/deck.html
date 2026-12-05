@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Visual Task Factory</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans",Arial,sans-serif;color:#1f2933}
+.s{width:1280px;height:720px;padding:56px 72px;position:relative;page-break-after:always;overflow:hidden;background:#fff}
+.dark{background:#0f2740;color:#fff}
+h1{font-size:54px;margin:0 0 14px;line-height:1.1}
+h2{font-size:36px;margin:0 0 22px;color:#0f2740}
+.dark h2{color:#fff}
+.sub{font-size:22px;color:#9fb6cc}
+p,li{font-size:21px;line-height:1.45}
+ul{padding-left:24px;margin:8px 0}
+li{margin:6px 0}
+.tag{display:inline-block;background:#1f6fb2;color:#fff;border-radius:6px;padding:3px 12px;font-size:16px;margin-right:8px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:2px solid #d9dee3;border-radius:12px;padding:16px 18px;background:#f7fafc}
+.card b{color:#1f6fb2}
+.card p{font-size:17px;margin:6px 0 0}
+.arrow{font-size:30px;color:#1f6fb2;align-self:center;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border-bottom:1px solid #d9dee3;padding:6px 8px;text-align:left}
+th{background:#0f2740;color:#fff}
+.e{color:#2a9d8f;font-weight:bold}.m{color:#d9822b;font-weight:bold}.h{color:#c0392b;font-weight:bold}
+code,pre{font-family:"DejaVu Sans Mono",monospace}
+pre{background:#0f2740;color:#d9e8f5;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.4;margin:0}
+img{border:1px solid #d9dee3;border-radius:8px}
+.foot{position:absolute;bottom:22px;left:72px;right:72px;font-size:14px;color:#7b8794;display:flex;justify-content:space-between}
+.dark .foot{color:#9fb6cc}
+</style></head><body>
+
+<div class="s dark">
+  <div style="margin-top:130px"><span class="tag">Innodata AI Hackathon 2026</span><span class="tag" style="background:#2a9d8f">Visual Task Factory</span></div>
+  <h1 style="margin-top:28px">Visual Task Factory</h1>
+  <div class="sub" style="font-size:30px;color:#fff;margin-bottom:34px">Code in. Verified multimodal benchmark tasks out.</div>
+  <p style="color:#c9d8e6;max-width:900px">An automated pipeline that turns a pinned <b>pallets/click</b> commit into containerised, deterministically-verified <b>Harbor v0.25</b> tasks — charts and diagrams rendered from the source code itself.</p>
+  <div class="foot"><span>Team: Visual Task Factory · Lead: Anoop Mishra</span><span>1 / 9</span></div>
+</div>
+
+<div class="s">
+  <h2>The problem</h2>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><b>Visual reasoning is hard to benchmark</b><p>Multimodal models misread charts, miscount edges in dependency graphs and slip on multi-step arithmetic over figures. Good test items need exact, checkable answers.</p></div>
+    <div class="card"><b>Hand-made tasks do not scale</b><p>Manually drawn charts with hand-typed answers drift from the truth, are slow to produce and cannot be regenerated when the code changes.</p></div>
+    <div class="card"><b>Unverified data poisons a benchmark</b><p>If the number on the image and the answer key disagree, a correct model is marked wrong. Tasks must be grounded in real, reproducible data.</p></div>
+    <div class="card"><b>Evaluation must be isolated</b><p>Agents must not see answers or tests, and grading must be deterministic and containerised — exactly what Harbor standardises.</p></div>
+  </div>
+  <div class="foot"><span>Visual Task Factory</span><span>2 / 9</span></div>
+</div>
+
+<div class="s">
+  <h2>The solution: a generator, not a pile of tasks</h2>
+  <div class="grid" style="grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr 30px 1fr;margin-top:26px">
+    <div class="card"><b>1 Pin</b><p><code>config.toml</code> full 40-char SHA; fails loudly if missing</p></div><div class="arrow">→</div>
+    <div class="card"><b>2 Extract</b><p><code>ast</code> + <code>git</code>: LOC, public symbols, import graph</p></div><div class="arrow">→</div>
+    <div class="card"><b>3 Render</b><p>Deterministic Matplotlib charts, no label overlap</p></div><div class="arrow">→</div>
+    <div class="card"><b>4 Compute</b><p>Answers derived from the <i>same</i> data as the chart</p></div><div class="arrow">→</div>
+    <div class="card"><b>5 Package</b><p>Harbor task dirs + oracle + separate verifier</p></div>
+  </div>
+  <ul style="margin-top:34px">
+    <li><b>One SHA change regenerates everything</b> — charts, answers, metadata, validator.</li>
+    <li><b>No hand-typed numbers</b> anywhere in the pipeline.</li>
+    <li><b>11 tasks · 5 families · easy → hard</b>, extensible by adding a family function.</li>
+  </ul>
+  <div class="foot"><span>Visual Task Factory</span><span>3 / 9</span></div>
+</div>
+
+<div class="s">
+  <h2>The benchmark suite (click @ cf19179 = v8.5.1)</h2>
+  <table>
+   <tr><th>Task</th><th>Family</th><th>Level</th><th>Skill tested</th></tr>
+   <tr><td>module-loc-bar-01</td><td>bar chart</td><td class="e">easy</td><td>label reading, ranking, arithmetic</td></tr>
+   <tr><td>module-loc-bar-02</td><td>bar chart</td><td class="m">medium</td><td>unsorted bars vs reference line, mean</td></tr>
+   <tr><td>module-loc-bar-03</td><td>bar chart</td><td class="m">medium</td><td>ratio of extremes, private modules</td></tr>
+   <tr><td>symbol-density-quadrant-01</td><td>scatter (log-x)</td><td class="m">medium</td><td>quadrant placement, counts, LOC/symbol</td></tr>
+   <tr><td>symbol-density-quadrant-02</td><td>scatter (zoom)</td><td class="h">hard</td><td>thin margins, sum over quadrant</td></tr>
+   <tr><td>import-graph-01</td><td>directed graph (8)</td><td class="m">medium</td><td>in-degree, edge count</td></tr>
+   <tr><td>import-graph-02</td><td>directed graph (11)</td><td class="h">hard</td><td>mutual imports, dense arrows</td></tr>
+   <tr><td>import-graph-03</td><td>directed graph (11)</td><td class="h">hard</td><td>multi-hop path, reachability</td></tr>
+   <tr><td>symbol-mix-stacked-01</td><td>stacked bars</td><td class="m">medium</td><td>segment sums, percentage</td></tr>
+   <tr><td>symbol-mix-stacked-02</td><td>stacked bars</td><td class="h">hard</td><td>per-bar comparison, grand total</td></tr>
+   <tr><td>cross-chart-density-01</td><td>two images</td><td class="h">hard</td><td>match modules across charts, divide, rank</td></tr>
+  </table>
+  <div class="foot"><span>Visual Task Factory</span><span>4 / 9</span></div>
+</div>
+
+<div class="s">
+  <h2>Example: a hard task, end to end</h2>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:26px">
+    <img src="../generated_tasks/click-import-graph-02/environment/graph.png" style="width:100%">
+    <div>
+      <p style="font-size:17px"><b>Questions</b> (from <code>instruction.md</code>): which module pairs import each other, how many pairs, who imports <code>utils.py</code>, how many edges in total?</p>
+      <pre>{
+  "mutual_import_pairs": ["a.py&lt;-&gt;b.py", "…"],
+  "mutual_pair_count": &lt;integer&gt;,
+  "modules_importing_utils": ["…"],
+  "total_edges": &lt;integer&gt;
+}</pre>
+      <p style="font-size:17px;margin-top:14px">Ground truth comes from <code>ast</code> over the pinned commit — the same edge list that drew the picture. Verifier: one pytest per field, binary reward.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Visual Task Factory</span><span>5 / 9</span></div>
+</div>
+
+<div class="s">
+  <h2>Harbor v0.25 compliance and verification</h2>
+  <div class="grid g2">
+    <div>
+<pre>click-&lt;task&gt;/
+├─ instruction.md
+├─ task.toml        schema 1.4 · artifacts
+├─ environment/
+│  ├─ Dockerfile    image-only, no repo
+│  └─ *.png
+├─ solution/solve.sh   oracle
+└─ tests/
+   ├─ Dockerfile    separate verifier
+   ├─ test.sh       → /logs/verifier/reward.txt
+   ├─ test_outputs.py
+   └─ expected.json (hidden)</pre>
+    </div>
+    <ul style="font-size:19px">
+      <li>Validates against Harbor's own <b>TaskConfig</b>; <b>harbor lint</b> clean</li>
+      <li><b>Separate verifier</b>: agent never sees tests or answers</li>
+      <li><b>Oracle passes</b>; 174 <b>negative/mutation cases</b>: any wrong / missing / string-typed field, bad JSON → reward 0</li>
+      <li>Numbers re-derived with <code>wc -l</code>, regex and <code>git rev-parse</code></li>
+      <li>Leakage check on instructions; unambiguous ranking and margins asserted</li>
+      <li><b>Deterministic</b> regeneration; CI runs the full suite</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Visual Task Factory</span><span>6 / 9</span></div>
+</div>
+
+<div class="s">
+  <h2>Measuring <i>why</i> models fail: seeing vs. reasoning</h2>
+  <div class="grid g2">
+    <div class="card"><b>Perception ablation</b>
+      <p>Every task is run twice: with the chart image, and with the <b>exact data drawn in it</b> as text. Same questions, same verifier.</p>
+      <ul style="margin-top:10px">
+        <li style="font-size:18px">Solved from text, failed from image → <span class="h">perception failure</span></li>
+        <li style="font-size:18px">Failed from both → <span class="m">reasoning failure</span></li>
+        <li style="font-size:18px">Gap per chart family = the "visual tax" of that chart type</li>
+      </ul>
+      <p>Wrong fields are labelled (<code>off by +1</code>, <code>missed [utils.py]</code>, <code>number-as-string</code>). Works with Claude, GPT, Gemini, OpenRouter or any OpenAI-compatible model.</p>
+    </div>
+    <div class="card"><b>Legibility contract: enforced, not hoped for</b>
+      <p>A hard task must be hard because of reasoning, not because the picture is unreadable. The generator <b>refuses to emit</b> a chart if:</p>
+      <ul style="margin-top:10px">
+        <li style="font-size:18px">a scatter label overlaps, straddles a threshold line, or is nearer another dot than its own</li>
+        <li style="font-size:18px">two graph arrowheads land within ~22 px of each other</li>
+        <li style="font-size:18px">an edge passes underneath a node it does not connect</li>
+      </ul>
+      <p>Each arrow gets its own port on the node border; edges are re-curved until the graph is clean.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Visual Task Factory</span><span>7 / 9</span></div>
+</div>
+<div class="s">
+  <h2>Impact</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><b>Trustworthy data</b><p>Image and answer key cannot disagree — both come from one extraction of real code.</p></div>
+    <div class="card"><b>Scalable</b><p>New repo, new commit or new chart family = a small function, not a manual labelling project.</p></div>
+    <div class="card"><b>Graded difficulty</b><p>Easy label reading up to dense-graph and cross-image reasoning — separates model capabilities.</p></div>
+    <div class="card"><b>Reproducible</b><p>Pinned SHA, pinned dependencies, deterministic output, CI.</p></div>
+    <div class="card"><b>Isolated evaluation</b><p>Harbor containers, separate verifier, binary rewards.</p></div>
+    <div class="card"><b>Open</b><p>MIT licensed; works with any Harbor agent or model.</p></div>
+  </div>
+  <div class="foot"><span>Visual Task Factory</span><span>8 / 9</span></div>
+</div>
+
+<div class="s dark">
+  <h2>Run it &amp; roadmap</h2>
+  <pre style="font-size:18px">pip install -r requirements.txt
+python generate_visual_tasks.py
+python validate_harbor_tasks.py --repo-path workspace/click
+harbor run --path generated_tasks --agent oracle -y</pre>
+  <ul style="margin-top:26px">
+    <li><b>Next:</b> zod (TypeScript) and jsoncpp (C++) extractors behind the same charts/packager</li>
+    <li><b>Findings:</b> <code>evaluate_models.py</code> measures per-model accuracy by difficulty and family</li>
+    <li><b>Next:</b> more families (call graphs, heatmaps, class hierarchies)</li>
+    <li><b>Repo:</b> github.com/&lt;username&gt;/visual-task-factory-harbor</li>
+  </ul>
+  <div class="foot"><span>Team Visual Task Factory · Anoop Mishra</span><span>9 / 9</span></div>
+</div>
+</body></html>

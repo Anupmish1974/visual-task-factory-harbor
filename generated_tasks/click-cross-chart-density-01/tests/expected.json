@@ -1,0 +1,21 @@
+{
+  "answer_file": "answer.json",
+  "fields": {
+    "highest_density_module": {
+      "kind": "str",
+      "value": "decorators.py"
+    },
+    "highest_density_symbols_per_100_loc": {
+      "kind": "float",
+      "value": 3.36
+    },
+    "lowest_density_module": {
+      "kind": "str",
+      "value": "core.py"
+    },
+    "lowest_density_symbols_per_100_loc": {
+      "kind": "float",
+      "value": 0.29
+    }
+  }
+}
